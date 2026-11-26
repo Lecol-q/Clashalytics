@@ -4,6 +4,7 @@ import { useState } from "react";
 import TrophyChart from "./TrophyChart.jsx";
 import PlayerStats from "./PlayerStats.jsx";
 import BadgeImage from "../data/BadgeImage.jsx";
+import ArenaImage from "../data/ArenaImage.jsx";
 function PlayerBanner({ player, loggedInUser, isPlayerSaved, savePlayer, removePlayer, chartData}) {
 
     const [selectedMode, setSelectedMode] = useState("all");
@@ -47,7 +48,7 @@ function PlayerBanner({ player, loggedInUser, isPlayerSaved, savePlayer, removeP
 
             <div className="playerIdentity">
                 <div className="playerAvatar">
-                    <BadgeImage id={player.clan?.badgeId}/>
+                    <ArenaImage id={player.currentPathOfLegendSeasonResult.leagueNumber}/>
                 </div>
 
                 <div className="playerInfo">

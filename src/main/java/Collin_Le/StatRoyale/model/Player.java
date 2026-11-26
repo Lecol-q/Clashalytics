@@ -16,6 +16,7 @@ public class Player {
     private int kingTowerLevel;
     private List<DeckPerformance> deckPerformances;
     private BattleLog battleLog;
+    private PathOfLegend currentPathOfLegendSeasonResult;
 
     // no argument constructor
     public Player(){}
@@ -23,7 +24,8 @@ public class Player {
     // parameterized constructor
     public Player(String name, String tag, int trophies, int battleCount,
                   int wins, int losses, List<Card> currentDeck, int expLevel,
-                  int kingTowerLevel, List<DeckPerformance> deckPerformances, BattleLog battleLog) {
+                  int kingTowerLevel, List<DeckPerformance> deckPerformances,
+                  BattleLog battleLog, PathOfLegend currentPathOfLegendSeasonResult) {
         this.name = name;
         this.tag = tag;
         this.trophies = trophies;
@@ -35,7 +37,7 @@ public class Player {
         this.kingTowerLevel = kingTowerLevel;
         this.deckPerformances = deckPerformances;
         this.battleLog = battleLog;
-
+        this.currentPathOfLegendSeasonResult = currentPathOfLegendSeasonResult;
     }
 
     // Player section
@@ -47,6 +49,7 @@ public class Player {
         System.out.println("Clan: " + clan.getName());
         System.out.println("Level: " + expLevel);
         System.out.println("King Level: " + kingTowerLevel);
+        System.out.println("Current Rank: " + currentPathOfLegendSeasonResult);
 
         return "Name: " + name + "\nTrophies: " + trophies + "Clan: " + clan + "\nWins: " + wins + "\nLosses: " + losses;
     }
@@ -91,6 +94,8 @@ public class Player {
     public List<DeckPerformance> getDeckPerformances() { return deckPerformances; }
     public BattleLog getBattleLog() { return battleLog; }
 
+    public PathOfLegend getCurrentPathOfLegendSeasonResult() { return currentPathOfLegendSeasonResult; }
+
     // setter
     public void setName(){
         this.name = name;
@@ -121,5 +126,8 @@ public class Player {
 
     public void setBattleLog(BattleLog battleLog) {
         this.battleLog = battleLog;
+    }
+    public void setCurrentPathOfLegendSeasonResult(PathOfLegend currentPathOfLegendSeasonResult) {
+        this.currentPathOfLegendSeasonResult = currentPathOfLegendSeasonResult;
     }
 }
