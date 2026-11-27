@@ -49,7 +49,7 @@ function PlayerBanner({ player, loggedInUser, isPlayerSaved, savePlayer, removeP
 
             <div className="playerIdentity">
                 <div className="playerAvatar">
-                    <LeagueData id={player.currentPathOfLegendSeasonResult.leagueNumber}/>
+                    <LeagueData id={player.currentPathOfLegendSeasonResult?.leagueNumber}/>
                 </div>
 
                 <div className="playerInfo">

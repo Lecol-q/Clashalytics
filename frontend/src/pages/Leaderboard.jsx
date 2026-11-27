@@ -1,8 +1,8 @@
 import "./Leaderboard.css"
 import BadgeImage from "../data/BadgeImage.jsx";
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import NavBar from "../components/NavBar.jsx";
+import {useNavigate, useOutletContext} from "react-router-dom";
+import LeaderboardSkeleton from "../components/LeaderboardSkeleton.jsx";
 
 function Leaderboard() {
     const [topGlobalPlayers, setTopGlobalPlayers] = useState([]);
@@ -10,9 +10,7 @@ function Leaderboard() {
     const [error, setError] = useState(null);
     const [tag, setTag] = useState("")
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const searchPlayerDashboard = (playerTag = tag) => {
-        searchPlayer(playerTag);
-    };
+    const { searchPlayerDashboard } = useOutletContext();
 
     const navigate = useNavigate();
 
@@ -49,23 +47,17 @@ function Leaderboard() {
     };
 
     const onPlayerClick = (tag) => {
-        navigate("/", { state: { playerTag: tag } });
+        searchPlayerDashboard(tag);
     };
 
-    if (loading) return <p>Loading leaderboard...</p>;
+    if (loading) return <LeaderboardSkeleton/>;
     if (error) return <p>Unable to load leaderboard: {error}</p>;
 
 
 
     return (
         <div className="dashboard">
-        <NavBar
-            tag={tag}
-            setTag={setTag}
-            searchPlayerDashboard={searchPlayerDashboard}
-            setIsSidebarOpen={setIsSidebarOpen}
 
-        />
 
         <div className="topThreeContainer" id="top-players">
             <div className="leaderboardHeader">

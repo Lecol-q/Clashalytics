@@ -5,6 +5,7 @@ import CurrentDeck from "../components/CurrentDeck.jsx";
 import BattleLog from "../components/BattleLog.jsx";
 import PlayerBanner from "../components/PlayerBanner.jsx";
 import "./PlayerDashboard.css"
+import PlayerDashboardSkeleton from "../components/PlayerDashboardSkeleton.jsx";
 
 function PlayerDashboard() {
     const { tag } = useParams();
@@ -19,6 +20,27 @@ function PlayerDashboard() {
     const [playerStats, setPlayerStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const getTrophyChartData = () => {
+        const battles = playerStats?.battleLog?.battleLog || [];
+
+        const recentBattles = [...battles]
+            .reverse()
+            .filter(battle => battle.gameMode?.id === 72000006);
+
+        let totalTrophies = 0;
+
+        return recentBattles.map((battle, index) => {
+            totalTrophies += battle.team?.[0]?.trophyChange ?? 0;
+
+            return {
+                battle: index + 1,
+                trophies: totalTrophies
+            };
+        });
+    };
+
+    const chartData = getTrophyChartData();
 
     const isPlayerSaved = savedPlayers.some(
         (player) => player.savedTag === playerStats?.tag
@@ -50,14 +72,21 @@ function PlayerDashboard() {
         fetchPlayerStats();
     }, [tag]);
 
-    if (loading) return <p>Loading player...</p>;
+    if (loading) return <PlayerDashboardSkeleton/>;
     if (error) return <p>Error loading player: {error}</p>;
     if (!playerStats) return <p>No player data found.</p>;
 
     return (
         <div className="dashboardLayout">
             <div className="playerBannerArea">
-                <PlayerBanner player={playerStats} />
+                <PlayerBanner
+                    player={playerStats}
+                    loggedInUser={loggedInUser}
+                    isPlayerSaved={isPlayerSaved}
+                    savePlayer={savePlayer}
+                    removePlayer={removePlayer}
+                    chartData={chartData}
+                />
             </div>
 
             <div className="dashboardLeft">

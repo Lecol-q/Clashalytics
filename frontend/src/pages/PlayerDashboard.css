@@ -24,3 +24,14 @@
     grid-area: battlelog;
     min-width: 0;
 }
+
+@media (max-width: 600px) {
+    .dashboardLayout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "banner"
+            "left"
+            "battlelog";
+        gap: 16px;
+    }
+}

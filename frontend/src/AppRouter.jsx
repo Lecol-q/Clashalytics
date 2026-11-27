@@ -12,11 +12,12 @@ function AppRouter() {
             <Route element={<MainLayout />}>
                 <Route path="/" element={<App />} />
                 <Route path="/players/:tag" element={<PlayerDashboard />} />
+                <Route path="/leaderboard" element={<Leaderboard />} />
             </Route>
 
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
+
         </Routes>
     );
 }

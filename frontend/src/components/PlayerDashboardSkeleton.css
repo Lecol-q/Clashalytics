@@ -1,0 +1,103 @@
+/* Shared shimmer */
+.skeletonBlockBannerSkeleton,
+.skeletonBlockStatsSkeleton,
+.skeletonBlockDeckSkeleton,
+.skeletonBlockBattleLogSkeleton {
+    background: linear-gradient(
+            90deg,
+            #222637 25%,
+            #292e40 50%,
+            #222637 75%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: skeletonLoading 2.5s ease-in-out infinite;
+    box-sizing: border-box;
+}
+
+/* Player Banner */
+.skeletonBlockBannerSkeleton {
+    width: 100%;
+    min-height: 150px;
+    padding: 25px 35px;
+}
+
+/* Player Stats */
+.skeletonBlockStatsSkeleton {
+    width: min(100%, 650px);
+    min-height: 220px;
+    margin: 0 auto 2px;
+    padding: 26px;
+
+    border: 1px solid #383c50;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Current Deck */
+.skeletonBlockDeckSkeleton {
+    width: min(100%, 650px);
+    min-height: 300px;
+    margin: 0 auto;
+    padding: 10px 20px;
+
+    border: 1px solid #383c50;
+    border-radius: 20px;
+}
+
+/* Battle Log */
+.skeletonBlockBattleLogSkeleton {
+    width: 100%;
+    height: 704px;
+    max-height: 704px;
+
+    border: 1px solid #383c50;
+}
+
+/* Animation */
+@keyframes skeletonLoading {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .skeletonBlockBannerSkeleton {
+        min-height: 130px;
+        padding: 25px 16px 45px;
+    }
+
+    .skeletonBlockStatsSkeleton {
+        width: 100%;
+        min-height: 360px;
+        padding: 22px 18px;
+    }
+
+    .skeletonBlockDeckSkeleton {
+        width: 100%;
+        min-height: 230px;
+        padding: 20px 14px;
+        border-radius: 14px;
+    }
+
+    .skeletonBlockBattleLogSkeleton {
+        height: 700px;
+        max-height: 700px;
+        border-radius: 12px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .skeletonBlockBannerSkeleton,
+    .skeletonBlockStatsSkeleton,
+    .skeletonBlockDeckSkeleton,
+    .skeletonBlockBattleLogSkeleton {
+        animation: none;
+    }
+}
