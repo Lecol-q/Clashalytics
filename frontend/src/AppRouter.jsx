@@ -3,11 +3,17 @@ import App from "./App";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Leaderboard from "./pages/Leaderboard";
+import PlayerDashboard from "./pages/PlayerDashboard.jsx";
+import MainLayout from "./layouts/MainLayout.jsx";
 
 function AppRouter() {
     return (
         <Routes>
-            <Route path="/" element={<App />} />
+            <Route element={<MainLayout />}>
+                <Route path="/" element={<App />} />
+                <Route path="/players/:tag" element={<PlayerDashboard />} />
+            </Route>
+
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/leaderboard" element={<Leaderboard />} />

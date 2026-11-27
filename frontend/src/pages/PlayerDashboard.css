@@ -1,0 +1,26 @@
+.dashboardLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        "banner banner"
+        "left battlelog";
+    gap: 20px;
+    width: 100%;
+}
+
+.playerBannerArea {
+    grid-area: banner;
+}
+
+.dashboardLeft {
+    grid-area: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.battleLogPanel {
+    grid-area: battlelog;
+    min-width: 0;
+}
