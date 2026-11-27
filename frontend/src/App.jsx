@@ -39,7 +39,6 @@ function App() {
                 return response.json();
             })
             .then((data) => {
-                console.log("Saved players: ", data);
                 setSavedPlayers(data);
             })
             .catch((err) => {
@@ -105,7 +104,6 @@ function App() {
                 if (user != null) {
                     loadSavedPlayers();
                 }
-                console.log(user);
             })
             .catch((err) => {
                 console.error("Failed to check login session:", err);

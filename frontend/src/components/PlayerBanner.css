@@ -69,6 +69,18 @@
     font-size: 13px;
 }
 
+.clanInfo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.clanInfo img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
 .playerLevel,
 .playerTrophies {
     text-align: center;
@@ -294,5 +306,21 @@
     .bestDeck h3,
     .worstDeck h3 {
         font-size: 16px;
+    }
+
+    .clanInfo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        line-height: 1;
+    }
+
+    .clanInfo img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
     }
 }

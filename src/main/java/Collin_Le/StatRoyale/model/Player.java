@@ -46,7 +46,7 @@ public class Player {
         System.out.println("*Battle stats*");
         System.out.println("Wins: " + wins + "\nLosses: " + losses);
         System.out.println("Current deck" + currentDeck);
-        System.out.println("Clan: " + clan.getName());
+        System.out.println("Clan: " + clan);
         System.out.println("Level: " + expLevel);
         System.out.println("King Level: " + kingTowerLevel);
         System.out.println("Current Rank: " + currentPathOfLegendSeasonResult);

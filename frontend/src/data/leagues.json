@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Master 1",
+    "leagueNumber": 1,
+    "image": "/leagues/master1.png"
+  },
+  {
+    "name": "Master 2",
+    "leagueNumber": 2,
+    "image": "/leagues/master2.png"
+  },
+  {
+    "name": "Master 3",
+    "leagueNumber": 3,
+    "image": "/leagues/master3.png"
+  },
+  {
+    "name": "Champion",
+    "leagueNumber": 4,
+    "image": "/leagues/champion.png"
+  },
+  {
+    "name": "Grand Champion",
+    "leagueNumber": 5,
+    "image": "/leagues/grand_champion.png"
+  },
+  {
+    "name": "Royale Champion",
+    "leagueNumber": 6,
+    "image": "/leagues/royale_champion.png"
+  },
+  {
+    "name": "Ultimate Champion",
+    "leagueNumber": 7,
+    "image": "/leagues/ultimate_champion.png"
+  }
+]

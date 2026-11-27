@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import React from "react";
 import "./TopThree.css";
 import BadgeImage from "../data/BadgeImage.jsx";
+import LeagueData from "../data/LeagueData.jsx";
 
 function TopThree({ topThreePlayers = [], onPlayerClick }) {
 

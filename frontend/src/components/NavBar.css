@@ -33,19 +33,42 @@
 }
 
 .leaderboardButton {
-    background: none;
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    padding: 10px;
     border: none;
-    color: white;
-    font-size: 15px;
+    border-radius: 8px;
+    background: transparent;
+
+    color: #f6c85f;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
+
+    transition: background 0.2s ease, gap 0.3s ease;
+}
+
+.leaderboardText {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: max-width 0.3s ease, opacity 0.2s ease;
 }
 
 .leaderboardButton:hover {
-    color: #f6c85f;
-    transform: translateY(2px);
-    text-decoration: underline;
-    text-underline-offset: 5px;
+    gap: 8px;
+    background: #252b40;
+}
+
+.leaderboardButton:hover .leaderboardText {
+    max-width: 110px;
+    opacity: 1;
 }
 
 .brand {
@@ -119,3 +142,120 @@
     cursor: pointer;
 }
 
+
+ /* pre setup for mobile */
+.mobileSearchButton {
+    display: none;
+}
+
+.mobileSearchDropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #191d2c;
+    border-bottom: 1px solid #383c50;
+
+    max-height: 0;
+    padding: 0 16px;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transform: translateY(-10px);
+
+    transition:
+            max-height 0.35s ease,
+            padding 0.35s ease,
+            opacity 0.25s ease,
+            transform 0.35s ease,
+            visibility 0.35s ease;
+}
+
+.mobileSearchDropdown.open {
+    max-height: 80px;
+    padding: 12px 16px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.leaderboardButton:focus-visible {
+    outline: 2px solid #f6c85f;
+    outline-offset: 3px;
+}
+
+@media (max-width: 550px) {
+    .toolBar {
+        height: 65px;
+        padding: 0 12px;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 1.15rem;
+        gap: 3px;
+    }
+
+    .brand svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .navPages {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navPages button {
+        font-size: 12px;
+        padding: 5px 2px;
+        white-space: nowrap;
+    }
+
+    .searchBox {
+        display: none;
+    }
+
+    .mobileSearchButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: #30364c;
+        color: white;
+        cursor: pointer;
+    }
+
+    .mobileSearchDropdown input {
+        flex: 1;
+        min-width: 0;
+        padding: 9px 12px;
+        border: 1px solid #383c50;
+        border-radius: 8px;
+        background: #30364c;
+        color: white;
+    }
+
+    .mobileSearchDropdown button {
+        padding: 9px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #f6c85f;
+        color: black;
+        cursor: pointer;
+    }
+
+    .leaderboardButton {
+        gap: 6px;
+    }
+
+    .leaderboardText {
+        max-width: 110px;
+        opacity: 1;
+    }
+}

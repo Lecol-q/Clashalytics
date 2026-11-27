@@ -5,6 +5,7 @@ import TrophyChart from "./TrophyChart.jsx";
 import PlayerStats from "./PlayerStats.jsx";
 import BadgeImage from "../data/BadgeImage.jsx";
 import ArenaImage from "../data/ArenaImage.jsx";
+import LeagueData from "../data/LeagueData.jsx";
 function PlayerBanner({ player, loggedInUser, isPlayerSaved, savePlayer, removePlayer, chartData}) {
 
     const [selectedMode, setSelectedMode] = useState("all");
@@ -48,13 +49,14 @@ function PlayerBanner({ player, loggedInUser, isPlayerSaved, savePlayer, removeP
 
             <div className="playerIdentity">
                 <div className="playerAvatar">
-                    <ArenaImage id={player.currentPathOfLegendSeasonResult.leagueNumber}/>
+                    <LeagueData id={player.currentPathOfLegendSeasonResult.leagueNumber}/>
                 </div>
 
                 <div className="playerInfo">
                     <h2>{player.name}</h2>
                     <p>{player.tag}</p>
-                    <span>{player.clan?.name || "No Clan"}</span>
+
+                    <span className="clanInfo"><BadgeImage id={player.clan?.badgeId}/>{player.clan?.name ?? "No Clan"}</span>
                 </div>
             </div>
 
