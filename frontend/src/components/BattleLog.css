@@ -8,6 +8,19 @@
     overflow-y: auto;
 }
 
+.battleUser p,
+.battleOpponent p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.clanBadge {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
 .trophies {
     text-align: end;
 }

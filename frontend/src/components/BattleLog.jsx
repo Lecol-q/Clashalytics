@@ -4,6 +4,7 @@ import trophyIcon from "../assets/trophy.png";
 import blueCrown from "../assets/blue_crown.png";
 import redCrown from "../assets/red_crown.png";
 import KingScared from "../assets/KingScared.png"
+import BadgeImage from "../data/BadgeImage.jsx";
 
 function BattleLog({battlelog}) {
     const battles = battlelog?.battleLog || [];
@@ -40,7 +41,7 @@ function BattleLog({battlelog}) {
 
     function gameModeType(type) {
         if(type === "pathOfLegend") {
-            return "Ranked Mode";
+            return "Ranked";
         }
         else if(type === "trail") {
             return "Trophy Road";
@@ -81,7 +82,7 @@ function BattleLog({battlelog}) {
                         <div className="battlePlayers">
                             <div className="battleUser">
                                 <h3>{userTeam?.name}</h3>
-                                <p>{userTeam?.clan?.name}</p>
+                                <p><BadgeImage id={userTeam.clan?.badgeId}/>{userTeam?.clan?.name ?? "No Clan"}</p>
                                 <div className="deck-grid">
                                     {userTeam.cards.map((card) => (
                                         <div className="battleDeckCard" key={card.id}>
@@ -95,7 +96,7 @@ function BattleLog({battlelog}) {
                             </div>
                             <div className="battleOpponent">
                                 <h3>{opponent?.name}</h3>
-                                <p>{opponent?.clan?.name}</p>
+                                <p><BadgeImage id={opponent.clan?.badgeId}/>{opponent?.clan?.name ?? "No Clan"}</p>
                                 <div className="deck-grid">
                                     {opponent.cards.map((card) => (
                                         <div className="battleDeckCard" key={card.id}>
