@@ -5,11 +5,12 @@ import blueCrown from "../assets/blue_crown.png";
 import redCrown from "../assets/red_crown.png";
 import KingScared from "../assets/KingScared.png"
 import BadgeImage from "../data/BadgeImage.jsx";
+import GameModes from "../data/gamemodes.json"
 
 function BattleLog({battlelog}) {
     const battles = battlelog?.battleLog || [];
 
-    if(battles.length === 0) {
+    if (battles.length === 0) {
         return (
             <div className="battleLog emptyBattleLog">
                 <img
@@ -40,15 +41,7 @@ function BattleLog({battlelog}) {
     }
 
     function gameModeType(type) {
-        if(type === "pathOfLegend") {
-            return "Ranked";
-        }
-        else if(type === "trail") {
-            return "Trophy Road";
-        }
-        else if(type === "friendly") {
-            return "Friendly"
-        }
+        return GameModes[type] ?? "Unknown Mode"
     }
 
     return (
@@ -72,17 +65,23 @@ function BattleLog({battlelog}) {
                                 <img className="redCrown" src={redCrown}/>
                             </span>
 
+                            {battle.gameMode?.id === 72000006 && (
                             <span className="trophies">
                                 <img className="trophyIcon" src={trophyIcon}/>
                                 {trophySign(userTeam, opponent)}
                                 {userTeam.trophyChange}
                             </span>
+                            )}
                         </div>
                         {/* player information*/}
                         <div className="battlePlayers">
                             <div className="battleUser">
                                 <h3>{userTeam?.name}</h3>
-                                <p><BadgeImage id={userTeam.clan?.badgeId}/>{userTeam?.clan?.name ?? "No Clan"}</p>
+
+                                <div className="battleClanInfo">
+                                    <BadgeImage id={userTeam.clan?.badgeId}/>
+                                    <span>{userTeam?.clan?.name ?? "No Clan"}</span>
+                                </div>
                                 <div className="deck-grid">
                                     {userTeam.cards.map((card) => (
                                         <div className="battleDeckCard" key={card.id}>
@@ -96,7 +95,10 @@ function BattleLog({battlelog}) {
                             </div>
                             <div className="battleOpponent">
                                 <h3>{opponent?.name}</h3>
-                                <p><BadgeImage id={opponent.clan?.badgeId}/>{opponent?.clan?.name ?? "No Clan"}</p>
+                                <div className="battleClanInfo">
+                                    <BadgeImage id={opponent.clan?.badgeId}/>
+                                    <span>{opponent?.clan?.name ?? "No Clan"}</span>
+                                </div>
                                 <div className="deck-grid">
                                     {opponent.cards.map((card) => (
                                         <div className="battleDeckCard" key={card.id}>

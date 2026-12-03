@@ -8,14 +8,13 @@
     overflow-y: auto;
 }
 
-.battleUser p,
-.battleOpponent p {
+.battleClanInfo {
     display: flex;
     align-items: center;
     gap: 5px;
 }
 
-.clanBadge {
+.battleClanInfo img {
     width: 18px;
     height: 18px;
     object-fit: contain;
