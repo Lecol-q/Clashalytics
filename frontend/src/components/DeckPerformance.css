@@ -221,7 +221,7 @@
 }
 
 /* Responsive layout */
-@media (max-width: 700px) {
+@media (max-width: 600px) {
     .deckPerformanceWindow {
         width: 94vw;
         height: 85vh;

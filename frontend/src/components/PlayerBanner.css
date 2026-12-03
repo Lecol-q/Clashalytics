@@ -203,7 +203,7 @@
     border-color: #3b82f6;
 }
 
-@media (max-width: 550px) {
+@media (max-width: 600px) {
     .playerBanner {
         flex-direction: column;
         align-items: center;
