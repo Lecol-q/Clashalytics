@@ -4,6 +4,7 @@
     background: linear-gradient(145deg, #24283a, #1c1f2d);
     border: 1px solid #383c50;
     max-height: 704px;
+    margin-right: 20px;
     overflow-y: auto;
 }
 
@@ -134,6 +135,35 @@
 .battleCard.draw {
     background: linear-gradient(145deg, #3a3520, #1c1f2d);
     border: 1px solid #f6c85f;
+}
+
+.emptyBattleLog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 750px;
+    border-radius: 20px;
+    margin-right: 20px;
+    padding: 30px;
+}
+
+.emptyBattleImage {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.emptyBattleLog h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.emptyBattleLog p {
+    color: #aaa;
+    font-size: 15px;
 }
 
 /* Mobile */

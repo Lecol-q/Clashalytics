@@ -3,9 +3,24 @@ import React from "react";
 import trophyIcon from "../assets/trophy.png";
 import blueCrown from "../assets/blue_crown.png";
 import redCrown from "../assets/red_crown.png";
+import KingScared from "../assets/KingScared.png"
 
 function BattleLog({battlelog}) {
     const battles = battlelog?.battleLog || [];
+
+    if(battles.length === 0) {
+        return (
+            <div className="battleLog emptyBattleLog">
+                <img
+                    src={KingScared}
+                    alt="Clash Royale King"
+                    className="emptyBattleImage"
+                />
+                <h2>No Matches Played</h2>
+                <p>There are no recent battles to display.</p>
+            </div>
+        );
+    }
 
     function battleResult(userTeam, opponent) {
         if (userTeam.crowns > opponent.crowns) {
