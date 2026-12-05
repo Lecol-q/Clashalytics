@@ -35,14 +35,20 @@ public class UserChallenge {
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
+    @Column(nullable = false)
+    private Instant expiresAt;
+
     public UserChallenge() { }
+
+
     public Long getId() { return id; }
     public Users getUser() { return user; }
     public String codeHash() { return codeHash; }
     public ChallengeType getType() { return type; }
     public boolean getUsed() { return used; }
     public int getAttempts() { return attempts; }
-    public Instant getCreatedAt() {return createdAt; }
+    public Instant getCreatedAt() { return createdAt; }
+    public Instant getExpiresAt() { return expiresAt; }
 
     public void setId(Long id) { this.id = id; }
     public void setUser(Users user) { this.user = user; }
@@ -51,4 +57,5 @@ public class UserChallenge {
     public void setUsed(boolean used) { this.used = used; }
     public void setAttempts(int attempts) { this.attempts = attempts; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
 }

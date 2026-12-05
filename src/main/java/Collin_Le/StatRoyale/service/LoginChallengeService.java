@@ -1,5 +1,6 @@
 package Collin_Le.StatRoyale.service;
 
+import Collin_Le.StatRoyale.model.UserChallenge;
 import Collin_Le.StatRoyale.model.Users;
 import Collin_Le.StatRoyale.repository.UserChallengeRepository;
 import Collin_Le.StatRoyale.type.ChallengeType;
@@ -15,6 +16,8 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.*;
 
 public class LoginChallengeService {
@@ -37,52 +40,79 @@ public class LoginChallengeService {
     }
 
     private String hashCode(String code) throws NoSuchAlgorithmException, InvalidKeyException {
-        // Get your server-side HMAC secret
         SecretKeySpec secretKeySpec = new SecretKeySpec(hmacSecret.getBytes(), "HmacSHA256");
 
-        // Create an HMAC-SHA256 instance
         Mac mac = Mac.getInstance("HmacSHA256");
         mac.init(secretKeySpec);
 
-        // Hash the code using the secret
         byte[] codeBytes = code.getBytes(StandardCharsets.UTF_8);
         byte[] hashedCode = mac.doFinal(codeBytes);
 
-        // Return the encoded hash
         return HexFormat.of().formatHex(hashedCode);
     }
 
 
-    public void createLoginChallenge(Users user, HttpSession session) {
-        // 1. Generate the code
+    public void createLoginChallenge(Users user, HttpSession session) throws NoSuchAlgorithmException, InvalidKeyException {
         String code  = generateCode();
+        String hashedCode = hashCode(code);
 
-        // 2. Hash the code
+        UserChallenge userChallenge = new UserChallenge();
+        userChallenge.setUser(user);
+        userChallenge.setType(ChallengeType.LOGIN);
 
-        // 3. Create a UserChallenge entity
+        Instant expiration = Instant.now().plus(Duration.ofMinutes(5));
+        userChallenge.setExpiresAt(expiration);
 
+        userChallenge.setCodeHash(hashedCode);
+        challengeRepository.save(userChallenge);
 
-        // 4. Associate the user with the challenge
+        session.setAttribute("pendingChallengeId", userChallenge.getId());
 
-        // 5. Set the challenge type to LOGIN
-
-        // 6. Set expiration time (e.g. 5 minutes)
-
-        // 7. Save the challenge
-
-        // 8. Store the challenge ID in the HTTP session
-
-        // 9. Send the plaintext code through EmailService
+        emailService.sendVerificationCode(user.getEmail(), code);
     }
 
     // Checks whether the submitted code is valid
     public boolean verifyLoginChallenge(HttpSession session, String submittedCode) {
-        // Your implementation
+        // 1. Retrieve the challenge ID from the session
+
+        // 2. Find the challenge in the database
+
+        // 3. Check that the challenge exists
+
+        // 4. Check that its type is LOGIN
+
+        // 5. Check that it hasn't expired
+
+        // 6. Check that it hasn't already been used
+
+        // 7. Check that the attempt limit hasn't been reached
+
+        // 8. Hash the submitted code
+
+        // 9. Compare the submitted hash with the stored hash
+
+        // 10. If incorrect:
+        //     - Increment attempts
+        //     - Save the challenge
+        //     - Return false
+
+        // 11. If correct:
+        //     - Mark challenge as used
+        //     - Save the challenge
+        //     - Return true
     }
 
     // Invalidates a pending challenge
     public void invalidateChallenge(HttpSession session) {
-        // Your implementation
+        // 1. Retrieve the challenge ID from the session
+
+        // 2. Find the challenge
+
+        // 3. Mark it as used or otherwise invalid
+
+        // 4. Save the changes
+
+        // 5. Remove the challenge ID from the session
     }
 
 }
