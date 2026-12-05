@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpSession;
 import org.apache.commons.codec.digest.HmacAlgorithms;
 import org.apache.commons.codec.digest.HmacUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.Mac;
 import javax.crypto.SecretKey;
@@ -20,6 +21,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
 
+@Service
 public class LoginChallengeService {
     private final UserChallengeRepository challengeRepository;
     private final EmailService emailService;
@@ -72,47 +74,69 @@ public class LoginChallengeService {
     }
 
     // Checks whether the submitted code is valid
-    public boolean verifyLoginChallenge(HttpSession session, String submittedCode) {
-        // 1. Retrieve the challenge ID from the session
+    public boolean verifyLoginChallenge(HttpSession session, String submittedCode) throws NoSuchAlgorithmException, InvalidKeyException {
+        UserChallenge userChallenge;
+        Long challengeId = (Long) session.getAttribute("pendingChallengeId");
 
-        // 2. Find the challenge in the database
+        if(challengeId == null) {
+            return false;
+        }
 
-        // 3. Check that the challenge exists
+        Optional<UserChallenge> challenge = challengeRepository.findById(challengeId);
+        if(challenge.isEmpty()) {
+            return false;
+        }
 
-        // 4. Check that its type is LOGIN
+        userChallenge = challenge.get();
 
-        // 5. Check that it hasn't expired
+        if(userChallenge.getType() != ChallengeType.LOGIN) {
+            return false;
+        }
 
-        // 6. Check that it hasn't already been used
+        if(!Instant.now().isBefore(userChallenge.getExpiresAt())) {
+            return false;
+        }
 
-        // 7. Check that the attempt limit hasn't been reached
+        if(userChallenge.getUsed()) {
+            return false;
+        }
 
-        // 8. Hash the submitted code
+        if(userChallenge.getAttempts() >= 5) {
+            return false;
+        }
 
-        // 9. Compare the submitted hash with the stored hash
+        String hashSubmittedCode = hashCode(submittedCode);
 
-        // 10. If incorrect:
-        //     - Increment attempts
-        //     - Save the challenge
-        //     - Return false
+        if(!Objects.equals(hashSubmittedCode, userChallenge.getCodeHash())) {
+            userChallenge.setAttempts(userChallenge.getAttempts() + 1);
+            challengeRepository.save(userChallenge);
+            return false;
+        }
 
-        // 11. If correct:
-        //     - Mark challenge as used
-        //     - Save the challenge
-        //     - Return true
+        userChallenge.setUsed(true);
+        challengeRepository.save(userChallenge);
+        return true;
     }
 
     // Invalidates a pending challenge
     public void invalidateChallenge(HttpSession session) {
-        // 1. Retrieve the challenge ID from the session
+        UserChallenge userChallenge;
 
-        // 2. Find the challenge
+        Long challengeId = (Long) session.getAttribute("pendingChallengeId");
+        if(challengeId == null) {
+            return;
+        }
 
-        // 3. Mark it as used or otherwise invalid
+        Optional<UserChallenge> challenge = challengeRepository.findById(challengeId);
+        if(challenge.isEmpty()) {
+            session.removeAttribute("pendingChallengeId");
+            return;
+        }
+        userChallenge = challenge.get();
+        userChallenge.setUsed(true);
 
-        // 4. Save the changes
+        challengeRepository.save(userChallenge);
 
-        // 5. Remove the challenge ID from the session
+        session.removeAttribute("pendingChallengeId");
     }
-
 }

@@ -49,6 +49,7 @@ public class UserChallenge {
     public int getAttempts() { return attempts; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getExpiresAt() { return expiresAt; }
+    public String getCodeHash() { return codeHash; }
 
     public void setId(Long id) { this.id = id; }
     public void setUser(Users user) { this.user = user; }

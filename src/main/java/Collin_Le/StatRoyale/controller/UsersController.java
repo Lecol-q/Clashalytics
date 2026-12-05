@@ -3,6 +3,7 @@ package Collin_Le.StatRoyale.controller;
 import Collin_Le.StatRoyale.model.AuthRequest;
 import Collin_Le.StatRoyale.model.UserResponse;
 import Collin_Le.StatRoyale.model.Users;
+import Collin_Le.StatRoyale.service.LoginChallengeService;
 import Collin_Le.StatRoyale.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -23,12 +24,13 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 public class UsersController {
     private final UserService userService;
     private final AuthenticationManager authenticationManager;
-
+    private final LoginChallengeService loginChallengeService;
     private final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
-    public UsersController(UserService userService, AuthenticationManager authenticationManager) {
+    public UsersController(UserService userService, AuthenticationManager authenticationManager, LoginChallengeService loginChallengeService) {
         this.userService = userService;
         this.authenticationManager = authenticationManager;
+        this.loginChallengeService = loginChallengeService;
     }
 
     @CrossOrigin(
