@@ -15,6 +15,13 @@ public class Users {
     @Column(unique = true, nullable = false)
     private String username;
     private String password;
+
+    @Column(unique = true)
+    private String email;
+
+    @Column(nullable = false)
+    private boolean twoFactorEnabled = false;
+    private boolean emailVerificationStatus = false;
     public Users(String username, String password) {
         this.username = username;
         this.password = password;
@@ -37,6 +44,12 @@ public class Users {
         this.password = password;
     }
 
+    public void setTwoFactorEnabled(boolean twoFactorEnabled) { this.twoFactorEnabled = twoFactorEnabled; }
+
+    public void setEmail(String email) { this.email = email; }
+
+    public void setEmailVerificationStatus(boolean emailVerificationStatus) { this.emailVerificationStatus = emailVerificationStatus; }
+
     public Long getId() {
         return id;
     }
@@ -48,5 +61,11 @@ public class Users {
     public String getPassword() {
         return password;
     }
+
+    public boolean isTwoFactorEnabled() { return twoFactorEnabled; }
+
+    public String getEmail() { return email; }
+
+    public boolean isEmailVerified() { return emailVerificationStatus; }
 
 }

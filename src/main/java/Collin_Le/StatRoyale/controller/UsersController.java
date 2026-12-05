@@ -6,6 +6,7 @@ import Collin_Le.StatRoyale.model.Users;
 import Collin_Le.StatRoyale.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -49,16 +50,31 @@ public class UsersController {
     )
     @PostMapping("/login")
     public ResponseEntity<UserResponse> loginUser(@RequestBody AuthRequest authRequest, HttpServletRequest request, HttpServletResponse response) {
+
+        SecurityContextHolder.clearContext();
+        HttpSession oldSession = request.getSession(false);
+
+        if(oldSession != null) {
+            oldSession.invalidate();
+        }
+
         try {
-            Authentication authentication = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.username(), authRequest.password()));
-            SecurityContext context = SecurityContextHolder.createEmptyContext();
-            context.setAuthentication(authentication);
-            SecurityContextHolder.setContext(context);
-            securityContextRepository.saveContext(context, request, response);
-            Users user = userService.lookUpUser(authentication.getName());
-            UserResponse userResponse = new UserResponse(user.getId(), user.getUsername());
-            System.out.println(user.getUsername() + ": logged in");
-            return ResponseEntity.ok(userResponse);
+            Authentication authPassword = authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.username(), authRequest.password()));
+            Users user = userService.lookUpUser(authPassword.getName());
+            HttpSession newSession = request.getSession(true);
+
+            if(user.isTwoFactorEnabled()) {
+                if(user.getEmail() == null || !user.isEmailVerified()) {
+                    // if not invalidate the session and return
+                    newSession.invalidate();
+                    return ResponseEntity.status(403).build();
+                }
+
+                // if user emails is good we can move on to sending the code
+                loginChallengeService.
+
+            }
+
         } catch (AuthenticationException e) {
             return ResponseEntity.status(401).build();
         }
