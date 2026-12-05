@@ -74,35 +74,35 @@ public class LoginChallengeService {
     }
 
     // Checks whether the submitted code is valid
-    public boolean verifyLoginChallenge(HttpSession session, String submittedCode) throws NoSuchAlgorithmException, InvalidKeyException {
+    public Users verifyLoginChallenge(HttpSession session, String submittedCode) throws NoSuchAlgorithmException, InvalidKeyException {
         UserChallenge userChallenge;
         Long challengeId = (Long) session.getAttribute("pendingChallengeId");
 
         if(challengeId == null) {
-            return false;
+            return null;
         }
 
         Optional<UserChallenge> challenge = challengeRepository.findById(challengeId);
         if(challenge.isEmpty()) {
-            return false;
+            return null;
         }
 
         userChallenge = challenge.get();
 
         if(userChallenge.getType() != ChallengeType.LOGIN) {
-            return false;
+            return null;
         }
 
         if(!Instant.now().isBefore(userChallenge.getExpiresAt())) {
-            return false;
+            return null;
         }
 
         if(userChallenge.getUsed()) {
-            return false;
+            return null;
         }
 
         if(userChallenge.getAttempts() >= 5) {
-            return false;
+            return null;
         }
 
         String hashSubmittedCode = hashCode(submittedCode);
@@ -110,12 +110,12 @@ public class LoginChallengeService {
         if(!Objects.equals(hashSubmittedCode, userChallenge.getCodeHash())) {
             userChallenge.setAttempts(userChallenge.getAttempts() + 1);
             challengeRepository.save(userChallenge);
-            return false;
+            return null;
         }
 
         userChallenge.setUsed(true);
         challengeRepository.save(userChallenge);
-        return true;
+        return userChallenge.getUser();
     }
 
     // Invalidates a pending challenge
