@@ -44,10 +44,10 @@ public class UsersController {
         this.userDetailsService = userDetailsService;
     }
 
-    /*@CrossOrigin(
+    @CrossOrigin(
             origins = "https://clashalytics.onrender.com",
             allowCredentials = "true"
-    )*/
+    )
     @PostMapping("/register")
     public ResponseEntity<Void> createNewUser(@RequestBody AuthRequest authRequest) {
         if(!userService.createUser(authRequest.username(), authRequest.password())) {
@@ -57,6 +57,10 @@ public class UsersController {
         return ResponseEntity.status(201).build();
     }
 
+    @CrossOrigin(
+            origins = "https://clashalytics.onrender.com",
+            allowCredentials = "true"
+    )
     @PostMapping("/login")
     public ResponseEntity<?> loginUser(@RequestBody AuthRequest authRequest, HttpServletRequest request, HttpServletResponse response) {
 
@@ -109,6 +113,10 @@ public class UsersController {
         }
     }
 
+    @CrossOrigin(
+            origins = "https://clashalytics.onrender.com",
+            allowCredentials = "true"
+    )
     @PostMapping("/login/verify")
     public ResponseEntity<?> verify(@RequestBody LoginVerificationRequest verificationRequest, HttpServletRequest request, HttpServletResponse response) throws NoSuchAlgorithmException, InvalidKeyException {
         HttpSession session = request.getSession(false);
@@ -136,6 +144,10 @@ public class UsersController {
     }
 
 
+    @CrossOrigin(
+            origins = "https://clashalytics.onrender.com",
+            allowCredentials = "true"
+    )
     @GetMapping("/me")
     public ResponseEntity<UserResponse> persistLogin() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
