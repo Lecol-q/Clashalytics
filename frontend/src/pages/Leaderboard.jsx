@@ -65,7 +65,8 @@ function Leaderboard() {
             </div>
 
             <div className="leaderboardPodium">
-                {topGlobalPlayers.map((player) => (
+                {topGlobalPlayers.length > 0 ? (
+                    topGlobalPlayers.map((player) => (
                     <div
                         key={player.tag}
                         className={`playerCard ${rankClasses[player.rank] || ""}`}
@@ -96,7 +97,16 @@ function Leaderboard() {
                             <strong>{player.eloRating}</strong>
                         </div>
                     </div>
-                ))}
+                    ))
+                ) : (
+                    <div className="leaderboardPlaceholder">
+                        <h3>The Hall of Fame</h3>
+                        <p>
+                            The Hall of Fame will open when players reach
+                            Ultimate Champion League.
+                        </p>
+                    </div>
+                )}
             </div>
         </div>
         </div>

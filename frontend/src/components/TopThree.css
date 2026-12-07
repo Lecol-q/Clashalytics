@@ -147,6 +147,34 @@
     justify-content: center;
 }
 
+.leaderboardPlaceholder {
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    gap: 0.6rem;
+}
+
+.leaderboardPlaceholder h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.leaderboardPlaceholder p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    max-width: 400px;
+}
+
 /* Mobile Responsive */
 @media (max-width: 600px) {
 

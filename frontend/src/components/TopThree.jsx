@@ -22,7 +22,8 @@ function TopThree({ topThreePlayers = [], onPlayerClick }) {
             </div>
 
             <div className="leaderboardPodium">
-                {topThreePlayers.map((player) => (
+                {topThreePlayers.length > 0 ? (
+                    topThreePlayers.map((player) => (
                     <div
                         key={player.tag}
                         className={`playerCard ${rankClasses[player.rank] || ""}`}
@@ -53,7 +54,16 @@ function TopThree({ topThreePlayers = [], onPlayerClick }) {
                             <strong>{player.eloRating}</strong>
                         </div>
                     </div>
-                ))}
+                ))
+                ) : (
+                    <div className="leaderboardPlaceholder">
+                        <h3>The Hall of Fame</h3>
+                        <p>
+                            The Hall of Fame will open when players reach
+                            Ultimate Champion League.
+                        </p>
+                    </div>
+                )}
             </div>
         </div>
         <div className="moreContainer">
