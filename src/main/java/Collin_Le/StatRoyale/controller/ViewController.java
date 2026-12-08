@@ -10,7 +10,9 @@ public class ViewController {
             "/",
             "/leaderboard",
             "/players",
-            "/players/{tag}"
+            "/players/{tag}",
+            "/login",
+            "/register"
     })
     public String pageIndex() {
         return "forward:/index.html";
