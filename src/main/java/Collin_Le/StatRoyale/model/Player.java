@@ -17,6 +17,7 @@ public class Player {
     private List<DeckPerformance> deckPerformances;
     private BattleLog battleLog;
     private PathOfLegend currentPathOfLegendSeasonResult;
+    private List<Card> cards;
 
     // no argument constructor
     public Player(){}
@@ -25,7 +26,8 @@ public class Player {
     public Player(String name, String tag, int trophies, int battleCount,
                   int wins, int losses, List<Card> currentDeck, int expLevel,
                   int kingTowerLevel, List<DeckPerformance> deckPerformances,
-                  BattleLog battleLog, PathOfLegend currentPathOfLegendSeasonResult) {
+                  BattleLog battleLog, PathOfLegend currentPathOfLegendSeasonResult,
+                  List<Card> cards) {
         this.name = name;
         this.tag = tag;
         this.trophies = trophies;
@@ -38,6 +40,7 @@ public class Player {
         this.deckPerformances = deckPerformances;
         this.battleLog = battleLog;
         this.currentPathOfLegendSeasonResult = currentPathOfLegendSeasonResult;
+        this.cards = cards;
     }
 
     // Player section
@@ -50,6 +53,7 @@ public class Player {
         System.out.println("Level: " + expLevel);
         System.out.println("King Level: " + kingTowerLevel);
         System.out.println("Current Rank: " + currentPathOfLegendSeasonResult);
+        System.out.println("Cards: " + cards);
 
         return "Name: " + name + "\nTrophies: " + trophies + "Clan: " + clan + "\nWins: " + wins + "\nLosses: " + losses;
     }
@@ -95,6 +99,7 @@ public class Player {
     public BattleLog getBattleLog() { return battleLog; }
 
     public PathOfLegend getCurrentPathOfLegendSeasonResult() { return currentPathOfLegendSeasonResult; }
+    public List<Card> getCards() { return cards; }
 
     // setter
     public void setName(){
@@ -130,4 +135,5 @@ public class Player {
     public void setCurrentPathOfLegendSeasonResult(PathOfLegend currentPathOfLegendSeasonResult) {
         this.currentPathOfLegendSeasonResult = currentPathOfLegendSeasonResult;
     }
+    public void setCards(List<Card> cards) { this.cards = cards; }
 }
