@@ -15,7 +15,6 @@ public class API {
     public Player player;
     public Card card;
     public List<Card> cards;
-    Chest chest;
     String apiKey = Config.getKey("CLASH_ROYALE_API_KEY");
     String base_url = Config.getURL("BASE_URL");
     //String tag = "#U9JP0JVR";
@@ -81,4 +80,14 @@ public class API {
         }
     }
 
+    public CardCollection requestCards() {
+        try {
+            CardCollection cards = objectMapper.readValue(restClient.get().uri("/cards").retrieve().body(String.class), CardCollection.class);
+            System.out.println(cards.toString());
+            return cards;
+        } catch(HttpClientErrorException.NotFound k) {
+            System.out.println(k);
+            return null;
+        }
+    }
 }
