@@ -32,7 +32,7 @@
     cursor: pointer;
 }
 
-.leaderboardButton {
+.navPageButton {
     display: flex;
     align-items: center;
     gap: 0;
@@ -48,7 +48,7 @@
     transition: background 0.2s ease, gap 0.3s ease;
 }
 
-.leaderboardText {
+.navPageText {
     max-width: 0;
     opacity: 0;
     overflow: hidden;
@@ -61,12 +61,12 @@
     transition: max-width 0.3s ease, opacity 0.2s ease;
 }
 
-.leaderboardButton:hover {
+.navPageButton:hover {
     gap: 8px;
     background: #252b40;
 }
 
-.leaderboardButton:hover .leaderboardText {
+.navPageButton:hover .navPageText {
     max-width: 110px;
     opacity: 1;
 }
@@ -141,6 +141,8 @@
     color: white;
     cursor: pointer;
 }
+
+
 
 
  /* pre setup for mobile */

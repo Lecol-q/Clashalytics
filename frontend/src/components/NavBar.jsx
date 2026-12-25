@@ -33,7 +33,7 @@ function Navbar({tag, setTag, searchPlayerDashboard, setIsSidebarOpen}) {
 
                 <div className="navPages">
                     <button
-                        className="leaderboardButton"
+                        className="navPageButton"
                         onClick={() => navigate("/leaderboard")}
                         aria-label="Leaderboard"
                     >
@@ -53,7 +53,29 @@ function Navbar({tag, setTag, searchPlayerDashboard, setIsSidebarOpen}) {
                             <path d="M7 6H4v2a4 4 0 0 0 4 4" />
                             <path d="M17 6h3v2a4 4 0 0 1-4 4" />
                         </svg>
-                        <span className="leaderboardText">Leaderboard</span>
+                        <span className="navPageText">Leaderboard</span>
+                    </button>
+
+                    <button
+                        className="navPageButton"
+                        onClick={() => navigate("/cards")} // DO NOT FORGET TO UPDATE (Note to myself)
+                        aria-label="Cards"
+                        >
+                        <svg
+                            viewBox="0 0 24 24"
+                            width="20"
+                            height="20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            {/* Playing cards / rectangular layers icon */}
+                            <rect x="3" y="5" width="13" height="16" rx="2" />
+                            <path d="M8 3h11a2 2 0 0 1 2 2v13" />
+                        </svg>
+                        <span className="navPageText">Cards</span>
                     </button>
                 </div>
 
