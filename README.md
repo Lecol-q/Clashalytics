@@ -8,6 +8,9 @@ Clashalytics is a player-focused gaming platform built to bring the Supercell co
 
 Discover player profiles, explore battle statistics, track performance, and keep up with your favorite players. What starts as a player statistics tracker is growing into a platform where players can connect, compete, and share their experiences.
 
+for technical documentation see the
+[Technical Documentation](TECHNICAL.md)
+
 ---
 
 ## Current Release: v1.0.1
