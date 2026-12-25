@@ -67,6 +67,21 @@
     grid-column: 1 / -1;
 }
 
+.ButtonContainer {
+    grid-area: buttons;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px;
+    background: #1C1F2DFF;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    margin-top: -20px;
+    border-top: none;
+}
+
+
+
 @media (max-width: 600px) {
     .dashboardLayout {
         grid-template-columns: minmax(0, 1fr);

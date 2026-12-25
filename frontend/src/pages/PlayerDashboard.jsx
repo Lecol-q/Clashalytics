@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useParams, useOutletContext } from "react-router-dom";
+import {useEffect, useState} from "react";
+import {useParams, useOutletContext} from "react-router-dom";
 import PlayerStats from "../components/PlayerStats.jsx";
 import CurrentDeck from "../components/CurrentDeck.jsx";
 import BattleLog from "../components/BattleLog.jsx";
@@ -9,7 +9,7 @@ import PlayerDashboardSkeleton from "../components/PlayerDashboardSkeleton.jsx";
 import Collection from "../components/Collection.jsx";
 
 function PlayerDashboard() {
-    const { tag } = useParams();
+    const {tag} = useParams();
 
     const {
         loggedInUser,
@@ -91,20 +91,22 @@ function PlayerDashboard() {
                     chartData={chartData}
                 />
             </div>
-            <div className="ButtonView">
-                <button
-                    className={`StatButton ${View === "Overview" ? "active" : ""}`}
-                    onClick={() => setView("Overview")}
-                >
-                    Overview
-                </button>
+            <div className="ButtonContainer">
+                <div className="ButtonView">
+                    <button
+                        className={`StatButton ${View === "Overview" ? "active" : ""}`}
+                        onClick={() => setView("Overview")}
+                    >
+                        Overview
+                    </button>
 
-                <button
-                    className={`StatButton ${View === "Collection" ? "active" : ""}`}
-                    onClick={() => setView("Collection")}
-                >
-                    Collection
-                </button>
+                    <button
+                        className={`StatButton ${View === "Collection" ? "active" : ""}`}
+                        onClick={() => setView("Collection")}
+                    >
+                        Collection
+                    </button>
+                </div>
             </div>
 
             {View === "Overview" && (
@@ -121,12 +123,12 @@ function PlayerDashboard() {
                         </section>
 
                         <section className="deckPanel">
-                            <CurrentDeck player={playerStats} />
+                            <CurrentDeck player={playerStats}/>
                         </section>
                     </div>
 
                     <section className="battleLogPanel">
-                        <BattleLog battlelog={playerStats?.battleLog} />
+                        <BattleLog battlelog={playerStats?.battleLog}/>
                     </section>
                 </>
             )}
