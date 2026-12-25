@@ -5,6 +5,9 @@ import "../components/Collection.css"
 function Collection({player}) {
     const collection = player?.cards || [];
 
+    const evoCards = collection.filter((card) => card.iconUrls?.evolutionMedium && (card.evolutionLevel === 1 || card.evolutionLevel === 3));
+    const heroCards = collection.filter((card) => card.iconUrls?.heroMedium && (card.evolutionLevel === 2 || card.evolutionLevel === 3));
+
     return (
         <div className="collection-container">
             <section className="collection-section">
@@ -28,7 +31,7 @@ function Collection({player}) {
                     <h2>Evolutions</h2>
                 </div>
                 <div className="collection-grid">
-                    {collection.filter((card) => card.iconUrls?.evolutionMedium).map((card) => (
+                    {evoCards.map((card) => (
                         <div className="deck-card" key={card.id}>
 
                             <img
@@ -44,7 +47,7 @@ function Collection({player}) {
                     <h2>Heros</h2>
                 </div>
                 <div className="collection-grid">
-                    {collection.filter((card) => card.iconUrls?.heroMedium).map((card) => (
+                    {heroCards.map((card) => (
                         <div className="deck-card" key={card.id}>
 
                             <img
