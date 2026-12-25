@@ -6,6 +6,7 @@ import BattleLog from "../components/BattleLog.jsx";
 import PlayerBanner from "../components/PlayerBanner.jsx";
 import "./PlayerDashboard.css"
 import PlayerDashboardSkeleton from "../components/PlayerDashboardSkeleton.jsx";
+import Collection from "../components/Collection.jsx";
 
 function PlayerDashboard() {
     const { tag } = useParams();
@@ -20,6 +21,7 @@ function PlayerDashboard() {
     const [playerStats, setPlayerStats] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [View, setView] = useState("Overview")
 
     const getTrophyChartData = () => {
         const battles = playerStats?.battleLog?.battleLog || [];
@@ -77,6 +79,7 @@ function PlayerDashboard() {
     if (!playerStats) return <p>No player data found.</p>;
 
     return (
+
         <div className="dashboardLayout">
             <div className="playerBannerArea">
                 <PlayerBanner
@@ -88,26 +91,50 @@ function PlayerDashboard() {
                     chartData={chartData}
                 />
             </div>
+            <div className="ButtonView">
+                <button
+                    className={`StatButton ${View === "Overview" ? "active" : ""}`}
+                    onClick={() => setView("Overview")}
+                >
+                    Overview
+                </button>
 
-            <div className="dashboardLeft">
-                <section className="PlayerStats">
-                    <PlayerStats
-                        player={playerStats}
-                        loggedInUser={loggedInUser}
-                        isPlayerSaved={isPlayerSaved}
-                        savePlayer={savePlayer}
-                        removePlayer={removePlayer}
-                    />
-                </section>
-
-                <section className="deckPanel">
-                    <CurrentDeck player={playerStats} />
-                </section>
+                <button
+                    className={`StatButton ${View === "Collection" ? "active" : ""}`}
+                    onClick={() => setView("Collection")}
+                >
+                    Collection
+                </button>
             </div>
 
-            <section className="battleLogPanel">
-                <BattleLog battlelog={playerStats?.battleLog} />
-            </section>
+            {View === "Overview" && (
+                <>
+                    <div className="dashboardLeft">
+                        <section className="PlayerStats">
+                            <PlayerStats
+                                player={playerStats}
+                                loggedInUser={loggedInUser}
+                                isPlayerSaved={isPlayerSaved}
+                                savePlayer={savePlayer}
+                                removePlayer={removePlayer}
+                            />
+                        </section>
+
+                        <section className="deckPanel">
+                            <CurrentDeck player={playerStats} />
+                        </section>
+                    </div>
+
+                    <section className="battleLogPanel">
+                        <BattleLog battlelog={playerStats?.battleLog} />
+                    </section>
+                </>
+            )}
+
+            {View === "Collection" && (
+                <Collection player={playerStats}/>
+            )}
+
         </div>
     );
 }

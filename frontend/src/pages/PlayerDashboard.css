@@ -3,6 +3,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
         "banner banner"
+        "buttons buttons"
         "left battlelog";
     gap: 20px;
     width: 100%;
@@ -20,9 +21,50 @@
     min-width: 0;
 }
 
+.ButtonView {
+    grid-area: buttons;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    background: #111728;
+    border: 1px solid #232c4b;
+    border-radius: 9999px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.StatButton {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #8b9bb4;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 24px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.StatButton:hover:not(.active) {
+    color: #ffffff;
+}
+
+.StatButton.active {
+    background-color: #f6c85f;
+    color: #111728;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+
 .battleLogPanel {
     grid-area: battlelog;
     min-width: 0;
+}
+
+.collection {
+    grid-column: 1 / -1;
 }
 
 @media (max-width: 600px) {
@@ -30,6 +72,7 @@
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "banner"
+            "buttons"
             "left"
             "battlelog";
         gap: 16px;
